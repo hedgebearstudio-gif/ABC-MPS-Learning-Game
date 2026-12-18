@@ -1,0 +1,552 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Fredoka', 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
+  }
+}
+
+.font-storybook {
+  font-family: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
+}
+
+/* ===== 繪本背景漂浮雲朵、星星與太陽動畫 ===== */
+@keyframes cloud-drift-slow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(26px, -6px, 0);
+  }
+}
+
+@keyframes cloud-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 7px, 0);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    transform: scale(0.9) rotate(-8deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sun-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(6deg);
+  }
+}
+
+/* ===== 字母按鈕待機輕柔搖晃與眨眼 ===== */
+@keyframes idle-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.4deg);
+  }
+}
+
+@keyframes eye-blink {
+  0%, 44%, 49%, 100% {
+    transform: scaleY(1);
+  }
+  46.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ===== 按鈕被點擊後的 Q 彈放大左右搖擺 ===== */
+@keyframes active-wiggle {
+  0% {
+    transform: scale(0.92) rotate(0deg);
+  }
+  22% {
+    transform: scale(1.33) rotate(-6deg);
+  }
+  42% {
+    transform: scale(1.24) rotate(6deg);
+  }
+  62% {
+    transform: scale(1.3) rotate(-4deg);
+  }
+  80% {
+    transform: scale(1.26) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.28) rotate(0deg);
+  }
+}
+
+/* ===== 單字插畫舞台彈出與縮回 ===== */
+@keyframes stage-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.28) translateY(70px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-10px);
+  }
+  80% {
+    transform: scale(0.96) translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+}
+
+@keyframes stage-pop-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-8px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.25) translateY(60px);
+  }
+}
+
+/* ===== 4 個單字插畫的專屬滑稽動態 ===== */
+/* A: Apple 滾進來再晃兩下 */
+@keyframes apple-roll-wobble {
+  0% {
+    transform: translateX(-140px) rotate(-260deg) scale(0.65);
+  }
+  38% {
+    transform: translateX(14px) rotate(18deg) scale(1.05, 0.94);
+  }
+  54% {
+    transform: translateX(-10px) rotate(-14deg) scale(0.96, 1.05);
+  }
+  70% {
+    transform: translateX(7px) rotate(9deg) scale(1.03, 0.97);
+  }
+  85% {
+    transform: translateX(-4px) rotate(-4deg) scale(0.99, 1.02);
+  }
+  100% {
+    transform: translateX(0px) rotate(0deg) scale(1, 1);
+  }
+}
+
+@keyframes leaf-wag {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+/* B: Bag 開心跳躍兩下與提把搖擺 */
+@keyframes bag-happy-hop {
+  0% {
+    transform: translateY(24px) scale(1.15, 0.82);
+  }
+  20% {
+    transform: translateY(-34px) rotate(-7deg) scale(0.92, 1.12);
+  }
+  38% {
+    transform: translateY(4px) rotate(2deg) scale(1.12, 0.86);
+  }
+  58% {
+    transform: translateY(-28px) rotate(7deg) scale(0.94, 1.1);
+  }
+  76% {
+    transform: translateY(2px) rotate(-2deg) scale(1.06, 0.93);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+}
+
+/* C: Cake 果凍 Q 彈搖晃 + 燭火搖曳 */
+@keyframes cake-jiggle {
+  0% {
+    transform: scale(0.82, 1.16) rotate(-5deg);
+  }
+  20% {
+    transform: scale(1.14, 0.86) rotate(5deg);
+  }
+  40% {
+    transform: scale(0.92, 1.09) rotate(-4deg);
+  }
+  60% {
+    transform: scale(1.06, 0.94) rotate(3deg);
+  }
+  80% {
+    transform: scale(0.97, 1.03) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.15, 0.92) rotate(6deg);
+  }
+}
+
+/* D: Door 打開 → 露出小怪獸揮手 → 關上 → 再打開偷看 */
+@keyframes door-swing-funny {
+  0% {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  20%, 42% {
+    transform: perspective(600px) rotateY(-108deg);
+  }
+  56%, 66% {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  82%, 94% {
+    transform: perspective(600px) rotateY(-88deg);
+  }
+  100% {
+    transform: perspective(600px) rotateY(-12deg);
+  }
+}
+
+@keyframes peek-pop {
+  0%, 16% {
+    transform: scale(0.5) translateX(-14px);
+    opacity: 0;
+  }
+  28%, 44% {
+    transform: scale(1.06) translateX(4px);
+    opacity: 1;
+  }
+  55%, 68% {
+    transform: scale(0.6) translateX(-10px);
+    opacity: 0.1;
+  }
+  82%, 100% {
+    transform: scale(1.02) translateX(2px);
+    opacity: 1;
+  }
+}
+
+/* ===== 慶祝粒子炸裂特效 ===== */
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1.15) rotate(var(--rot));
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 9s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-reverse 11s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 3.4s ease-in-out infinite;
+}
+
+.animate-sun-bob {
+  animation: sun-bob 5.5s ease-in-out infinite;
+}
+
+.animate-idle-bob {
+  animation: idle-bob 3.2s ease-in-out infinite;
+}
+
+.animate-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 4.2s ease-in-out infinite;
+}
+
+.animate-active-wiggle {
+  animation: active-wiggle 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-stage-in {
+  animation: stage-pop-in 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-stage-out {
+  animation: stage-pop-out 0.38s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+}
+
+.animate-apple-roll {
+  animation: apple-roll-wobble 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-leaf-wag {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: leaf-wag 0.6s ease-in-out infinite;
+}
+
+.animate-bag-hop {
+  animation: bag-happy-hop 1.3s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+}
+
+.animate-cake-jiggle {
+  transform-origin: bottom center;
+  animation: cake-jiggle 1.25s ease-in-out forwards;
+}
+
+.animate-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 0.38s ease-in-out infinite;
+}
+
+.animate-door-swing {
+  transform-origin: left center;
+  animation: door-swing-funny 2.35s ease-in-out forwards;
+}
+
+.animate-peek-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: peek-pop 2.35s ease-in-out forwards;
+}
+
+.animate-confetti {
+  animation: confetti-burst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== E–L 專屬滑稽可愛動態 ===== */
+/* E: Elevator 電梯門左右打開 → 關一下 → 再打開打招呼 */
+@keyframes elevator-door-left {
+  0%, 10% { transform: translateX(0px); }
+  28%, 55% { transform: translateX(-44px); }
+  68%, 76% { transform: translateX(-6px); }
+  90%, 100% { transform: translateX(-44px); }
+}
+@keyframes elevator-door-right {
+  0%, 10% { transform: translateX(0px); }
+  28%, 55% { transform: translateX(44px); }
+  68%, 76% { transform: translateX(6px); }
+  90%, 100% { transform: translateX(44px); }
+}
+
+/* F: Fan 電扇扇葉呼呼旋轉 + 涼風吹動 */
+@keyframes fan-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(1080deg); }
+}
+@keyframes wind-puff {
+  0%, 100% { transform: translateX(0px); opacity: 0.4; }
+  50% { transform: translateX(14px); opacity: 1; }
+}
+
+/* G: Grape 葡萄串像鞦韆左右 Q 彈搖晃 */
+@keyframes grape-swing {
+  0% { transform: rotate(-16deg) scale(0.92); }
+  25% { transform: rotate(15deg) scale(1.05); }
+  50% { transform: rotate(-11deg) scale(0.98); }
+  75% { transform: rotate(7deg) scale(1.02); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* H: House 房子開心彈跳 + 煙囪冒可愛愛心煙 */
+@keyframes house-bounce {
+  0% { transform: scale(1.12, 0.86) translateY(10px); }
+  30% { transform: scale(0.94, 1.09) translateY(-14px); }
+  55% { transform: scale(1.06, 0.94) translateY(2px); }
+  80% { transform: scale(0.98, 1.03) translateY(-5px); }
+  100% { transform: scale(1, 1) translateY(0px); }
+}
+@keyframes chimney-puff {
+  0% { transform: translate(0px, 6px) scale(0.4); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translate(16px, -36px) scale(1.25); opacity: 0; }
+}
+
+/* I: Ice 冰塊滑溜進場 + 可愛冷吱吱發抖 */
+@keyframes ice-slide-shiver {
+  0% { transform: translateX(-110px) skewX(-12deg); }
+  32% { transform: translateX(12px) skewX(8deg); }
+  45% { transform: translateX(-5px) rotate(-4deg); }
+  55% { transform: translateX(5px) rotate(4deg); }
+  65% { transform: translateX(-4px) rotate(-3deg); }
+  75% { transform: translateX(4px) rotate(3deg); }
+  88% { transform: translateX(-2px) rotate(-1.5deg); }
+  100% { transform: translateX(0px) rotate(0deg); }
+}
+
+/* J: Jacket 外套雙袖開心拍拍擺動 */
+@keyframes jacket-dance {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-9deg) translateY(-10px) scale(1.04); }
+  45% { transform: rotate(9deg) translateY(-4px) scale(0.97, 1.04); }
+  70% { transform: rotate(-6deg) translateY(-10px) scale(1.03); }
+}
+
+/* K: Key 鑰匙轉圈開鎖搖擺 */
+@keyframes key-unlock {
+  0% { transform: rotate(-40deg) scale(0.75); }
+  30% { transform: rotate(28deg) scale(1.08); }
+  52% { transform: rotate(-22deg) scale(1.02); }
+  74% { transform: rotate(16deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* L: Lamp 檯燈輕點頭 + 暖黃燈光亮起閃耀 */
+@keyframes lamp-nod {
+  0% { transform: rotate(0deg) scale(0.95); }
+  25% { transform: rotate(-10deg) scale(1.06, 0.95); }
+  55% { transform: rotate(8deg) scale(0.97, 1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes lamp-glow {
+  0%, 18% { opacity: 0.1; transform: scale(0.78); }
+  36% { opacity: 0.95; transform: scale(1.06); }
+  60% { opacity: 0.72; transform: scale(0.98); }
+  85%, 100% { opacity: 0.95; transform: scale(1.04); }
+}
+
+.animate-elevator-left {
+  animation: elevator-door-left 2.2s ease-in-out forwards;
+}
+.animate-elevator-right {
+  animation: elevator-door-right 2.2s ease-in-out forwards;
+}
+.animate-fan-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fan-spin 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+.animate-wind-puff {
+  animation: wind-puff 0.65s ease-in-out infinite;
+}
+.animate-grape-swing {
+  transform-origin: top center;
+  animation: grape-swing 1.6s ease-in-out forwards;
+}
+.animate-house-bounce {
+  transform-origin: bottom center;
+  animation: house-bounce 1.25s ease-out forwards;
+}
+.animate-chimney-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chimney-puff 1.4s ease-out infinite;
+}
+.animate-ice-shiver {
+  animation: ice-slide-shiver 1.5s ease-out forwards;
+}
+.animate-jacket-dance {
+  transform-origin: center;
+  animation: jacket-dance 1.4s ease-in-out forwards;
+}
+.animate-key-unlock {
+  transform-origin: center;
+  animation: key-unlock 1.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.animate-lamp-nod {
+  transform-origin: bottom center;
+  animation: lamp-nod 1.3s ease-in-out forwards;
+}
+.animate-lamp-glow {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: lamp-glow 1.8s ease-in-out forwards;
+}
+
+/* ===== 聽音找找看：答錯劇烈搖晃與卡通爆炸動畫、答對星星跳動 ===== */
+@keyframes wrong-shake-boom {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+  10% { transform: translate3d(-14px, -4px, 0) scale(1.05) rotate(-7deg); opacity: 1; }
+  20% { transform: translate3d(15px, 3px, 0) scale(1.06) rotate(8deg); opacity: 1; }
+  30% { transform: translate3d(-16px, -3px, 0) scale(1.08) rotate(-8deg); opacity: 1; }
+  40% { transform: translate3d(16px, 4px, 0) scale(1.12) rotate(9deg); opacity: 1; }
+  52% { transform: translate3d(0, 0, 0) scale(1.24) rotate(0deg); opacity: 0.85; }
+  66% { transform: translate3d(0, 0, 0) scale(0.12) rotate(14deg); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0) scale(0.12); opacity: 0; }
+}
+
+@keyframes boom-ring {
+  0% { transform: scale(0.25); opacity: 1; }
+  55% { transform: scale(1.35); opacity: 0.9; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes boom-puff {
+  0% { transform: translate3d(0, 0, 0) scale(0.35); opacity: 1; }
+  40% { opacity: 1; }
+  100% { transform: translate3d(var(--bx), var(--by), 0) scale(1.25); opacity: 0; }
+}
+
+@keyframes card-recover-pop {
+  0% { transform: scale(0.35); opacity: 0; }
+  68% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes star-earn-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.42) rotate(18deg); }
+  70% { transform: scale(0.92) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-wrong-boom {
+  animation: wrong-shake-boom 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+.animate-boom-ring {
+  animation: boom-ring 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-boom-puff {
+  animation: boom-puff 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-recover {
+  animation: card-recover-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-star-pop {
+  animation: star-earn-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
